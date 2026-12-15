@@ -37,38 +37,44 @@ function initFocusCards() {
    Still frame shows first; the video only downloads when it comes near the screen, plays while
    visible, pauses off-screen, and cross-fades in over the still once it is actually playing. */
 // Safari is strict about silent autoplay: the video must be muted as a property (not just the
-// attribute), inline, actually loaded, and visible. If it still refuses (Low Power Mode, data
-// saver, some in-app browsers), swap in an animated GIF, which no browser blocks.
-function gifFallback(v) {
+// attribute), inline, actually loaded, and visible. If the browser still refuses (iPhone Low Power
+// Mode, data saver, some in-app browsers), keep showing the still frame and stop the download.
+// (This used to swap in the original GIFs, which are 1-6 MB each: up to 18 MB on one page.)
+function holdStill(v) {
   if (v.dataset.neFallback) return;
   v.dataset.neFallback = "1";
-  const stem = v.src.split("/").pop().replace(/\.mp4$/, "");
-  const img = document.createElement("img");
-  img.alt = ""; img.setAttribute("aria-hidden", "true"); img.decoding = "async";
-  img.style.cssText = v.style.cssText; img.style.opacity = "1";
-  img.onload = () => { v.replaceWith(img); v.dispatchEvent(new Event("ne-started")); img.dispatchEvent(new Event("ne-started", { bubbles: true })); };
-  img.src = `/assets/${stem}${v.hasAttribute("data-ne-gif") ? "" : "-fallback"}.gif`;
+  v.pause(); v.autoplay = false; v.preload = "none";
+  v.removeAttribute("src"); v.load(); // cancels any download; the poster / still frame stays
 }
+// Fetch when near the screen, so it's ready by the time it scrolls in.
+function warm(v) {
+  if (v.dataset.neFallback || v.preload === "auto") return;
+  v.muted = true; v.defaultMuted = true; v.playsInline = true;
+  v.preload = "auto"; if (v.readyState === 0) v.load();
+}
+// Play only while actually on screen; several videos decoding at once made scrolling stutter.
 function tryPlay(v) {
   if (v.dataset.neFallback) return;
-  v.muted = true; v.defaultMuted = true; v.playsInline = true;
-  if (!v.autoplay) v.autoplay = true; // native autoplay, switched on only once it's near the screen
-  if (v.preload !== "auto") { v.preload = "auto"; if (v.readyState === 0) v.load(); }
+  warm(v);
+  if (!v.autoplay) v.autoplay = true;
   const p = v.play();
   if (p) p.catch((err) => {
-    if (err && err.name === "NotAllowedError") return gifFallback(v);
-    v.addEventListener("canplay", () => v.play().catch(() => gifFallback(v)), { once: true });
+    if (err && err.name === "NotAllowedError") return holdStill(v);
+    v.addEventListener("canplay", () => { if (v._neVisible) v.play().catch(() => holdStill(v)); }, { once: true });
   });
-  clearTimeout(v._neTimer);
-  v._neTimer = setTimeout(() => { if (!v.isConnected) return; if (v.currentTime === 0) gifFallback(v); }, 3000);
+}
+function watchVideos(vids) {
+  const near = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && warm(e.target)), { rootMargin: "600px 0px" });
+  const seen = new IntersectionObserver((es) => es.forEach(({ target: v, isIntersecting }) => {
+    v._neVisible = isIntersecting;
+    if (isIntersecting) tryPlay(v); else { v.autoplay = false; v.pause(); }
+  }), { rootMargin: "50px 0px" });
+  vids.forEach((v) => { near.observe(v); seen.observe(v); });
 }
 
 function initGifLoaders() {
   const vids = [...document.querySelectorAll("video[data-ne-gif]")];
   if (!vids.length) return;
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(({ target: v, isIntersecting }) => (isIntersecting ? tryPlay(v) : v.pause()));
-  }, { rootMargin: "600px 0px" });
   vids.forEach((v) => {
     const still = [...v.parentElement.children].find((el) => el !== v);
     // Video sits underneath the still frame, fully visible (Safari won't autoplay a hidden video);
@@ -78,8 +84,8 @@ function initGifLoaders() {
     const reveal = () => { if (v.currentTime > 0 && still) still.style.opacity = "0"; };
     v.addEventListener("timeupdate", reveal);
     v.parentElement.addEventListener("ne-started", () => { if (still) still.style.opacity = "0"; });
-    io.observe(v);
   });
+  watchVideos(vids);
 }
 
 /* ---------- FAQ accordion (contact page) ---------- */
@@ -328,9 +334,7 @@ function initVideos() {
   // Plays like the GIF-style illustrations they are (Framer played them regardless of reduced-motion).
   const vids = [...document.querySelectorAll("video[loop]:not([data-ne-gif])")];
   if (!vids.length) return;
-  const io = new IntersectionObserver((entries) => entries.forEach((e) => (e.isIntersecting ? tryPlay(e.target) : e.target.pause())),
-    { rootMargin: "600px 0px" });
-  vids.forEach((v) => io.observe(v));
+  watchVideos(vids);
 }
 
 export function initPageExtras() {
