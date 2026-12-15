@@ -14,11 +14,12 @@ import "../styles/site.css";
 import { buildHead, normalisePath } from "../lib/seo";
 import { enhanceBody } from "../lib/enhance";
 import loading from "../lib/eager.json";
+import sizesJson from "../lib/sizes.json";
 const { page } = Astro.props;
 const path = normalisePath(Astro.url.pathname);
 const L = (loading as Record<string, { eager: number[]; priority: number[] }>)[path] || { eager: [], priority: [] };
 const head = buildHead(page, path);
-const body = enhanceBody(page.body, new Set(L.eager), new Set(L.priority));
+const body = enhanceBody(page.body, new Set(L.eager), new Set(L.priority), ((sizesJson as Record<string, Record<string, string>>)[path]) || {});
 const GA_ID = "G-W08F271PQ4";
 
 // Framer's on-load ("appear") animations, rendered as plain CSS keyframes so they start on the very
@@ -53,7 +54,7 @@ const appearCss = Object.entries(page.appear || {}).map(([id, raw]: [string, any
       /* Elements Framer animates in: hidden until site.js reveals them (no-JS visitors still see everything). */
       html.js [data-ne-reveal] { will-change: opacity, transform; }
     </style>
-    <script is:inline>document.documentElement.classList.add("js");</script>
+    <script is:inline>document.documentElement.classList.add("js");var u=navigator.userAgent;if(/AppleWebKit/.test(u)&&!/Chrome\/|Chromium|Android/.test(u))document.documentElement.classList.add("ne-safari");</script>
     <script is:inline define:vars={{ GA_ID }}>
       // Google Analytics, loaded once the page has finished loading (or on first interaction),
       // so it never competes with the page itself. Page views are still recorded.

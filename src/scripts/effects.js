@@ -195,7 +195,7 @@ function initImagePreload() {
   const load = (img) => { if (img.loading === "lazy") { img.decoding = "async"; img.loading = "eager"; } };
   const io = new IntersectionObserver((entries) => entries.forEach((e) => {
     if (e.isIntersecting) { load(e.target); io.unobserve(e.target); }
-  }), { rootMargin: "200% 0px" });
+  }), { rootMargin: "300% 0px" });
   const pending = () => [...document.querySelectorAll('img[loading="lazy"]')].filter(shown);
   // Framer marks most images "sizes=100vw", so a 350px card fetched a 2048px file. Tell the browser
   // the real size (enough to cover the box at its aspect ratio) before anything downloads.
@@ -217,10 +217,11 @@ function initImagePreload() {
   };
   // Background loading of the rest of the page only on desktop/good connections; on phones the
   // two-screens-ahead loading is enough and doesn't eat into mobile data or bandwidth.
+  // Every device (except data-saver / 2G) quietly fetches the rest of the page's photos once the
+  // first screen is done, so they're already there when the reader scrolls to them.
   const conn = navigator.connection;
-  const phone = matchMedia("(pointer: coarse)").matches;
-  const slow = conn && (conn.saveData || /2g|3g/.test(conn.effectiveType || ""));
-  if (!phone && !slow) addEventListener("load", () => setTimeout(() => idle(trickle), 1500), { once: true });
+  const slow = conn && (conn.saveData || /(^|-)2g/.test(conn.effectiveType || ""));
+  if (!slow) addEventListener("load", () => setTimeout(() => idle(trickle), 300), { once: true });
   let t; addEventListener("resize", () => { clearTimeout(t); t = setTimeout(() => pending().forEach((img) => { fitSizes(img); io.observe(img); }), 300); });
 }
 

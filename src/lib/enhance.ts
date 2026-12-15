@@ -15,7 +15,7 @@ const FIELD_HINTS: Record<string, [string, string]> = {
   "How did you hear about us?": ["off", "How the family heard about Notion Education"],
 };
 
-export function enhanceBody(body: string, eager: Set<number>, priority: Set<number>) {
+export function enhanceBody(body: string, eager: Set<number>, priority: Set<number>, sizesMap: Record<string, string> = {}) {
   let b = body;
 
   // One <main> landmark for screen readers and agents.
@@ -81,7 +81,8 @@ export function enhanceBody(body: string, eager: Set<number>, priority: Set<numb
     const info = stem && META[stem];
     if (!info) return m;
     let a = attrs + ` data-ar="${info.ar}"`;
-    if (info.lqip) a = a.replace(/style="([^"]*)"/, (_s, st) => `style="${st};background:url(${info.lqip}) center/cover no-repeat"`);
+    // Blurred previews were removed: on slow connections they looked like broken, "lagging" photos.
+    if (false && info.lqip) a = a.replace(/style="([^"]*)"/, (_s, st) => `style="${st};background:url(${info.lqip}) center/cover no-repeat"`);
     return `<img${a}>`;
   });
 
@@ -117,7 +118,13 @@ export function enhanceBody(body: string, eager: Set<number>, priority: Set<numb
     let a = attrs.replace(/\s+loading="[^"]*"/, "").replace(/\s+fetchpriority="[^"]*"/, "");
     if (eager.has(i)) a += priority.has(i) ? ' fetchpriority="high"' : "";
     else a += ' loading="lazy"';
-    return `<img${a}>`;
+    // Real rendered width per breakpoint (measured by tools/sizes.py) so the browser picks the
+    // right file up front, without waiting for scripts.
+    const sz = sizesMap[String(i)];
+    if (sz && /\ssrcset=/.test(a)) a = /\ssizes="/.test(a) ? a.replace(/\ssizes="[^"]*"/, ` sizes="${sz}"`) : a + ` sizes="${sz}"`;
+    return `<img data-i="${i}"${a}>`;
   });
+  // Keep each AVIF <source> in step with its <img>.
+  b = b.replace(/(<source type="image\/avif" srcset="[^"]*")(?: sizes="[^"]*")?>(<img\b[^>]*?\ssizes="([^"]*)")/g, '$1 sizes="$3">$2');
   return b;
 }
