@@ -1,0 +1,24 @@
+# Notion Education
+
+> Notion Education is a selective college admissions consulting practice based in India. It helps students gain acceptance to Ivy League and other top universities in the US, UK, India and worldwide through year-by-year mentorship (Grades 9–12) and application support. It is not affiliated with Notion, the productivity app.
+
+Key facts:
+
+- Services: a four-year mentorship program (Foundation, Focus, Synthesis and Application years, Grades 9–12) and comprehensive admissions support for US, UK (UCAS and Oxbridge), Indian and global universities.
+- Students have been admitted to Stanford, Yale, Brown and other top universities and have earned over $1.3M in scholarships and aid.
+- Free first consultation, booked through the contact page or by phone at +91 95411 58676.
+- Notion Education does not guarantee admissions outcomes. Its work focuses on decision quality, positioning and understanding how admissions systems work.
+
+## Pages
+
+- [Home](https://notioneducation.com/): Overview of the practice, its approach and the regions it supports.
+- [About Us](https://notioneducation.com/about-us): Kamil and the counselling team, and the practice's philosophy.
+- [Mentorship Program](https://notioneducation.com/mentorship-program): The Grade 9 to 12 programme, year by year, with what each year focuses on.
+- [Admissions Support](https://notioneducation.com/comprehensive-admissions-support): Application support for US, UK, Indian and global universities.
+- [Student Success](https://notioneducation.com/student-success): Stories and results from past students.
+- [Contact](https://notioneducation.com/contact): Book a free consultation (form fields: name, email, phone, school, graduation year, how you heard about us), plus a short FAQ.
+
+## Optional
+
+- [Privacy Policy](https://notioneducation.com/legal/privacy-policy)
+- [Terms & Conditions](https://notioneducation.com/legal/terms-conditions)

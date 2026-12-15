@@ -1,0 +1,79 @@
+---
+// Shared page shell. Each page passes the data extracted from the live Framer site
+// (src/content/<page>.json): head tags, stylesheet, body markup and appear-animation config.
+interface Props {
+  page: {
+    title: string;
+    head: string;
+    css: string;
+    body: string;
+    appear: Record<string, unknown>;
+  };
+}
+import "../styles/site.css";
+import { buildHead, normalisePath } from "../lib/seo";
+import { enhanceBody } from "../lib/enhance";
+import loading from "../lib/eager.json";
+const { page } = Astro.props;
+const path = normalisePath(Astro.url.pathname);
+const L = (loading as Record<string, { eager: number[]; priority: number[] }>)[path] || { eager: [], priority: [] };
+const head = buildHead(page, path);
+const body = enhanceBody(page.body, new Set(L.eager), new Set(L.priority));
+const GA_ID = "G-W08F271PQ4";
+
+// Framer's on-load ("appear") animations, rendered as plain CSS keyframes so they start on the very
+// first paint (no waiting for JavaScript), exactly like Framer's own pre-hydration animation script.
+const TOKEN = "__Appear_Animation_Transform__";
+const appearCss = Object.entries(page.appear || {}).map(([id, raw]: [string, any]) => {
+  const c = raw?.default || raw;
+  if (!c?.initial || !c?.animate) return "";
+  const tpl: string = raw.transformTemplate || c.transformTemplate || TOKEN;
+  const tf = (v: any) => tpl.replace(TOKEN, `translateX(${v.x || 0}px) translateY(${v.y || 0}px) scale(${v.scale ?? 1}) rotate(${v.rotate || 0}deg)`);
+  const t = c.animate.transition || {};
+  const ease = t.type === "tween" && Array.isArray(t.ease) ? `cubic-bezier(${t.ease.join(",")})` : "cubic-bezier(0.22, 1, 0.36, 1)";
+  const dur = (t.duration ?? 0.6) * 1000, delay = (t.delay ?? 0) * 1000;
+  const sel = `[data-framer-appear-id="${id}"]`;
+  return `@keyframes ne-appear-${id}{from{opacity:${c.initial.opacity ?? 1};transform:${tf(c.initial)}}to{opacity:${c.animate.opacity ?? 1};transform:${tf(c.animate)}}}` +
+    `${sel}{animation:ne-appear-${id} ${dur}ms ${ease} ${delay}ms both}`;
+}).join("\n") + "\n@media (prefers-reduced-motion: reduce){[data-framer-appear-id]{animation-duration:1ms!important;animation-delay:0ms!important}}";
+---
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{page.title.replace(/&amp;/g, "&").replace(/&quot;/g, "\"").replace(/&#39;/g, "'")}</title>
+    <Fragment set:html={head} />
+    <link rel="icon" href="/assets/qIJHUphENPttlkqeWgAUwdQLfE.png" media="(prefers-color-scheme: light)" />
+    <link rel="icon" href="/assets/1QktCtHXo3CsVHxEmGN0JQD8Ag.png" media="(prefers-color-scheme: dark)" />
+    <link rel="apple-touch-icon" href="/assets/qIJHUphENPttlkqeWgAUwdQLfE.png" />
+    <style is:inline set:html={page.css}></style>
+    <style is:inline set:html={appearCss}></style>
+    <style is:inline>
+      /* Elements Framer animates in: hidden until site.js reveals them (no-JS visitors still see everything). */
+      html.js [data-ne-reveal] { will-change: opacity, transform; }
+    </style>
+    <script is:inline>document.documentElement.classList.add("js");</script>
+    <script is:inline define:vars={{ GA_ID }}>
+      // Google Analytics, loaded once the page has finished loading (or on first interaction),
+      // so it never competes with the page itself. Page views are still recorded.
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){ dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", GA_ID);
+      (function(){
+        var done = false;
+        function load(){ if (done) return; done = true;
+          var s = document.createElement("script"); s.async = true;
+          s.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID; document.head.appendChild(s); }
+        ["pointerdown","keydown","scroll","touchstart"].forEach(function(e){ addEventListener(e, load, { once: true, passive: true }); });
+        addEventListener("load", function(){ setTimeout(load, 3500); });
+      })();
+    </script>
+  </head>
+  <body>
+    <Fragment set:html={body} />
+    <script is:inline type="application/json" id="ne-appear" set:html={JSON.stringify(page.appear)}></script>
+    <script src="../scripts/site.js"></script>
+  </body>
+</html>

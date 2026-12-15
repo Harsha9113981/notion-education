@@ -1,0 +1,11 @@
+{
+  // Cloudflare Workers (static assets only — no server code).
+  // Deploy: npm run deploy   (runs `astro build` then `wrangler deploy`)
+  "name": "notion-education",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+    "html_handling": "drop-trailing-slash"
+  }
+}

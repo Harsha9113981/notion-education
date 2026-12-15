@@ -1,0 +1,103 @@
+{
+ "/": {
+  "eager": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "priority": [
+   3,
+   4
+  ]
+ },
+ "/about-us": {
+  "eager": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   6,
+   7,
+   8,
+   9
+  ],
+  "priority": [
+   3,
+   9
+  ]
+ },
+ "/mentorship-program": {
+  "eager": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "priority": [
+   3,
+   4
+  ]
+ },
+ "/comprehensive-admissions-support": {
+  "eager": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "priority": [
+   3,
+   4
+  ]
+ },
+ "/student-success": {
+  "eager": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "priority": [
+   3
+  ]
+ },
+ "/contact": {
+  "eager": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "priority": [
+   3,
+   4,
+   5
+  ]
+ },
+ "/legal/privacy-policy": {
+  "eager": [
+   0,
+   1,
+   2
+  ],
+  "priority": []
+ },
+ "/legal/terms-conditions": {
+  "eager": [
+   0,
+   1,
+   2
+  ],
+  "priority": []
+ }
+}

@@ -1,0 +1,5 @@
+# Old Framer template blog (placeholder posts) — retired in the migration
+/blog/page /  301
+/blog/page/* /  301
+/blog /  301
+/blog/* /  301

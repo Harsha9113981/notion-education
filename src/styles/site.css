@@ -1,0 +1,210 @@
+/* Additions on top of Framer's exported CSS (src/content/*.json). */
+
+/* ---------- phone / tablet menu (Framer "Phone open" variant) ---------- */
+nav.ne-open { height: 100vh !important; height: 100dvh !important; }
+nav.ne-open .framer-1u0w9vi { flex-direction: column; align-items: flex-start; height: 100%; }
+nav.ne-open .framer-1ammxwv { width: 100% !important; justify-content: space-between !important; flex: none !important; }
+.ne-mobile-links { display: flex; flex-direction: column; align-items: flex-start; padding: 16px 0 8px; width: 100%; }
+.ne-mobile-links[hidden] { display: none; }
+.ne-mobile-links a {
+  font-family: "EB Garamond", "EB Garamond Placeholder", serif;
+  font-size: 40px; font-weight: 600; line-height: 1.3;
+  color: rgb(234, 234, 234); text-decoration: none;
+  animation: ne-menu-in 0.3s ease both;
+}
+.ne-mobile-links a:nth-child(2) { animation-delay: 0.03s; }
+.ne-mobile-links a:nth-child(3) { animation-delay: 0.06s; }
+.ne-mobile-links a:nth-child(4) { animation-delay: 0.09s; }
+.ne-mobile-links a:nth-child(5) { animation-delay: 0.12s; }
+.ne-mobile-links a:nth-child(6) { animation-delay: 0.15s; }
+@keyframes ne-menu-in { from { opacity: 0; transform: translateY(10px); } }
+
+/* hamburger → X */
+.framer-uCZu5 { cursor: pointer; }
+.framer-uCZu5 > div { transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease, top 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+nav.ne-open .framer-uCZu5 .framer-81pdws,
+nav.ne-open .framer-uCZu5 .framer-f17i2e { top: calc(50% - 1px) !important; bottom: auto !important; }
+nav.ne-open .framer-uCZu5 .framer-81pdws { transform: rotate(45deg) !important; }
+nav.ne-open .framer-uCZu5 .framer-f17i2e { transform: rotate(-45deg) !important; }
+nav.ne-open .framer-uCZu5 .framer-465b9u { opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ne-mobile-links a { animation: none; }
+}
+
+/* ---------- "Read more" toggle (about page) ---------- */
+.ne-readmore {
+  margin-top: 6px; padding: 0; border: 0; background: none; cursor: pointer;
+  font-family: "EB Garamond", "EB Garamond Placeholder", serif;
+  font-size: 14px; font-weight: 600; letter-spacing: -0.01em; line-height: 1;
+  color: rgb(46, 140, 255);
+}
+
+/* ---------- contact form ---------- */
+.ne-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.framer-NRrRJ .framer-2eworr, .framer-NRrRJ .framer-mgrnj9 { transition: opacity 0.3s ease; }
+.ne-form-done { padding: 24px 4px 8px; font-family: "EB Garamond", "EB Garamond Placeholder", serif; color: rgb(34, 34, 34); }
+.ne-form-done h3 { margin: 0 0 8px; font-size: 28px; font-weight: 600; color: rgb(217, 62, 26); }
+.ne-form-done p { margin: 0; font-size: 18px; line-height: 1.4; }
+.framer-NRrRJ.framer-v-19nytf5 .framer-1ahd35h { margin-top: 30px; }
+
+/* ---------- services wheel centre label ---------- */
+.ne-wheel-centre {
+  margin: 0; pointer-events: none; text-align: center;
+  font-family: "EB Garamond", "EB Garamond Placeholder", serif;
+  font-size: 18px; font-weight: 500; line-height: 1.2; color: rgb(84, 84, 84);
+}
+
+/* ---------- hover variants (Framer gesture variants; class added by effects.js) ---------- */
+.framer-D9zFg, .framer-h3AJF { transition: background-color 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+.framer-D9zFg .framer-text, .framer-h3AJF .framer-text, .framer-EkENh .framer-text { transition: color 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+.framer-D9zFg.hover, .framer-h3AJF.hover { background-color: #fff !important; }
+.framer-D9zFg.hover .framer-text, .framer-h3AJF.hover .framer-text { color: #d93e1a !important; }
+
+/* nav "Get Started": label rolls up, second label rolls in (layout comes from Framer's .hover CSS) */
+.framer-88RZh > * { transition: top 0.45s cubic-bezier(0.22, 1, 0.36, 1), bottom 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+
+/* footer links: red text + underline grows from the left */
+.framer-EkENh.hover .framer-text { color: #d93e1a !important; }
+.framer-EkENh [data-framer-name="Bar"] { transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.6s; }
+.framer-EkENh.hover [data-framer-name="Bar"] { width: 100% !important; background-color: #d93e1a !important; }
+
+/* FAQ items */
+.framer-H6rlW { transition: box-shadow 0.35s, border-color 0.35s; }
+.framer-H6rlW.hover { --border-color: rgb(244, 244, 244) !important; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1) !important; }
+
+/* "They Got In" cards: on hover the photo fades out to reveal the student's quote */
+.framer-JPV2U { transition: box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+.framer-JPV2U img, .framer-JPV2U [data-framer-component-type="RichTextContainer"] { transition: opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+.ne-has-quote [data-framer-name="Image"] { position: relative; }
+.ne-quote { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 24px; opacity: 0; pointer-events: none; transition: opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+.ne-quote p { font-family: "Times New Roman", Times, serif !important; font-style: italic; font-size: 20px !important; line-height: 1.3 !important; color: rgb(34, 34, 34) !important; margin: 0; }
+.ne-has-quote.hover .ne-quote { opacity: 1; }
+.ne-has-quote.hover [data-framer-name="image 24"] { opacity: 0 !important; }
+.ne-has-quote [data-framer-name="image 24"] { transition: opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+.framer-JPV2U.ne-has-quote.hover { box-shadow: 0 3.2px 6.4px 0 rgb(255, 228, 214) !important; }
+
+/* Film-grain overlay (Framer "Grain" component): sits over every section, ignores the mouse */
+[class*="framer-"][class$="-container"]:has(> div > div[style*="rR6HYXBrMmX4cRpXfXUOvpvpB0"]) {
+  pointer-events: none !important;
+}
+
+/* carousel arrows: 48px tap target around the 40px button (Fitts's law / WCAG 2.5.8), clear focus ring */
+.framer-fkieA [data-framer-name="Nav Arrows"], .framer-fkieA .framer-Ara4k { overflow: visible !important; transition: opacity 0.25s, transform 0.15s; }
+.framer-fkieA [data-framer-name="Nav Arrows"]::before, .framer-fkieA .framer-Ara4k::before { content: ""; position: absolute; inset: -4px; }
+.framer-fkieA [role="button"][aria-disabled="false"]:active { transform: scale(0.94); }
+.framer-fkieA [role="button"]:focus-visible { outline: 2px solid #d93e1a; outline-offset: 3px; }
+
+/* homepage region cards: description panel on hover */
+.ne-bottom-text { display: none; width: 100%; box-sizing: border-box; padding: 8px; background: #fff; }
+.ne-bottom-text p { margin: 0; font-family: "Times New Roman", Times, serif; font-size: 14px; line-height: 1.2; color: #000; }
+/* the panel unrolls downward from the bottom of the photo, as on the live site; the title stays put */
+.framer-7iWAU.hover .ne-bottom-text { display: block; animation: ne-unroll 0.35s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes ne-unroll { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+
+/* nav links: stay white on hover with one clean underline (Framer's link style turned them red on red) */
+nav [data-framer-name="Links"] a.framer-text {
+  color: inherit !important; text-decoration: none !important;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+nav [data-framer-name="Links"] a.framer-text:hover { background-size: 100% 1px; }
+nav [data-framer-name="Links"] a.framer-text span { text-decoration: none !important; }
+
+/* "They Got In": let the card row run to the right edge of the screen (as on Student Success) */
+@media (min-width: 810px) {
+  [data-framer-name="Testmonials"] { padding-right: 0 !important; }
+}
+
+/* Homepage "They Got In" = exact copy of the Student Success section's spacing and type */
+.framer-12tl4sn[data-framer-name="Testmonials"] { padding-right: 0 !important; }
+.framer-12tl4sn .framer-1n1bxcs p { font-size: 22px !important; }
+.framer-12tl4sn[data-framer-name="Testmonials"] { gap: 64px !important; }
+@media (max-width: 809.98px) { .framer-12tl4sn[data-framer-name="Testmonials"] { height: 882px !important; } }
+@media (min-width: 810px) {
+  .framer-12tl4sn[data-framer-name="Testmonials"] { padding-left: 40px !important; }
+  .framer-12tl4sn .framer-1n1bxcs p { font-size: 28px !important; }
+}
+@media (min-width: 810px) and (max-width: 1199.98px) {
+  .framer-12tl4sn .framer-fkieA [data-framer-name="Nav"] { box-sizing: border-box; padding-right: 29px; }
+}
+@media (min-width: 1200px) {
+  .framer-12tl4sn .framer-1n1bxcs p { font-size: 30px !important; }
+  .framer-12tl4sn .framer-dzzq9a-container { width: 97% !important; max-width: none !important; }
+}
+@media (min-width: 1440px) {
+  .framer-12tl4sn[data-framer-name="Testmonials"] { padding-left: 48px !important; }
+  .framer-12tl4sn .framer-1n1bxcs p { font-size: 32px !important; }
+  .framer-12tl4sn .framer-dzzq9a-container { width: 96% !important; }
+}
+
+/* FAQ open state (Framer "Open" variant) */
+.framer-H6rlW { transition: box-shadow 0.35s, border-color 0.35s; }
+.framer-H6rlW.ne-open { --border-color: rgb(217, 62, 26) !important; }
+.framer-H6rlW .framer-1ugqcai p { font-family: "EB Garamond", serif !important; font-size: 18px !important; letter-spacing: 0.04em !important; color: rgb(92, 92, 92) !important; }
+.framer-NRrRJ:has(.ne-form-done) { justify-content: center !important; }
+.framer-NRrRJ:has(.ne-form-done) form { flex: 1; display: flex; align-items: center; }
+
+/* Phone layouts are designed at 390px; between 390 and 809px Framer stretches the hero illustrations
+   (left/right pinned), so they grow upward over the heading. Keep them at their designed size, centred. */
+@media (max-width: 809.98px) {
+  .framer-MUioo .framer-12ugwxk { left: 50% !important; right: auto !important; width: 282px !important; height: auto !important; aspect-ratio: .950226 !important; transform: translateX(-50%) !important; }
+  .framer-ZEBYm .framer-2dsaut { left: 50% !important; right: auto !important; width: 259px !important; height: auto !important; aspect-ratio: .950226 !important; transform: translateX(-50%) !important; }
+}
+/* no focus ring on mouse/touch taps of the menu button; keep it for keyboard users */
+.framer-uCZu5:focus:not(:focus-visible) { outline: none; }
+.framer-uCZu5:focus-visible { outline: 2px solid #fff; outline-offset: 3px; border-radius: 4px; }
+
+/* Mentorship grade cards (phone variants): Framer caps the text box at 600px, which leaves a gap on the
+   right between 640 and 809px. Let it fill the card like the other sections. */
+.framer-BQUxg.framer-v-1rii6u6 .framer-1bpla04, .framer-BQUxg.framer-v-113o4cs .framer-1bpla04 { max-width: none !important; }
+/* Tablet (810–1199px): Admission Support's illustration is 442px tall and pinned right, so it rides up over
+   the heading. Match the Mentorship page's tablet layout: 313px tall, centred under the text. */
+@media (min-width: 810px) and (max-width: 1199.98px) {
+  .framer-ZEBYm .framer-2dsaut { height: 313px !important; width: auto !important; aspect-ratio: .950226 !important; left: 50% !important; right: auto !important; transform: translateX(-50%) !important; }
+}
+
+/* About page, tablet (810–1199px): Framer lays the three student cards out at 998px, wider than the screen,
+   so the third card is cut off with no way to reach it. Fit all three across the width instead. */
+@media (min-width: 810px) and (max-width: 1199.98px) {
+  .framer-zk2g7f .framer-165rhc8-container { width: calc(100vw - 80px) !important; max-width: none !important; margin: 0 auto; }
+  .framer-zk2g7f .framer-165rhc8-container .framer-fkieA { width: 100% !important; }
+  .framer-zk2g7f .framer-165rhc8-container .framer-1rv4oq7 { width: 100% !important; transform: none !important; }
+  .framer-zk2g7f .framer-165rhc8-container .framer-1rv4oq7 > * { flex: 1 1 0 !important; min-width: 0 !important; width: auto !important; }
+  .framer-zk2g7f .framer-165rhc8-container .framer-1rv4oq7 > * > * { width: 100% !important; }
+}
+
+/* Footer links: at least 24px tall so they're comfortable tap targets (WCAG 2.2 target size). */
+a.framer-EkENh { min-height: 24px; }
+
+/* Framer's faint grain layer was centred on the page (inset -200%), so every time the page height
+   changed while loading (fonts swapping in) the whole layer jumped — counted as layout shift.
+   Anchoring it to the top keeps the exact same look with zero shift. */
+[class$="-container"] > div > div[style*="rR6HYXBrMmX4cRpXfXUOvpvpB0"] { inset: 0 !important; width: 100% !important; height: 100% !important; }
+
+/* Contact form: required-field asterisks and the "Other → please specify" box. */
+.ne-req { color: #d93e1a; }
+.ne-src-row { display: flex; gap: 10px; width: 100%; }
+.ne-src-row > * { flex: 1 1 100% !important; min-width: 0 !important; transition: flex-basis 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+.ne-src-row > .ne-other { display: none !important; }
+.ne-src-row.ne-other-on > :first-child { flex-basis: 40% !important; }
+.ne-src-row.ne-other-on > .ne-other { display: flex !important; flex: 1 1 60% !important; animation: ne-other-in 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
+/* Contact (desktop): keep the left column pinned to the top so it doesn't move when the form card changes height. */
+@media (min-width: 1200px) { #contact .framer-6a8g6a { align-self: flex-start !important; } }
+
+/* Footer texture: the 470 KB texture photo is now a 69 KB low-res copy (its soft paper shading)
+   plus this fine grain, generated by the browser from a few hundred bytes of SVG. Measured against
+   the original: same brightness, same shading, same grain strength. */
+.ne-grain { position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n' x='0' y='0' width='100%' height='100%'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 0' result='a'/%3E%3CfeComponentTransfer in='a' result='d'%3E%3CfeFuncA type='table' tableValues='0.065 0 0'/%3E%3C/feComponentTransfer%3E%3CfeColorMatrix in='a' values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1 0' result='w0'/%3E%3CfeComponentTransfer in='w0' result='w'%3E%3CfeFuncA type='table' tableValues='0 0 0.065'/%3E%3C/feComponentTransfer%3E%3CfeMerge%3E%3CfeMergeNode in='d'/%3E%3CfeMergeNode in='w'/%3E%3C/feMerge%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23n)'/%3E%3C/svg%3E"); background-size: 480px 480px; }
+
+/* Animated illustrations sit on white. Multiply blends that white into whatever is behind it, so
+   no faint box shows on screens/browsers that render video colours slightly differently (Windows). */
+video[data-ne-gif], video[src$=".mp4"], img[src$="-still.webp"], img[src$=".gif"] { mix-blend-mode: multiply; }
+
+
+/* Phones/tablets: Framer's mobile card already has its own description panel, so the desktop
+   hover panel stays hidden there (showing both doubled the text and squashed the photo). */
+@media (hover: none), (pointer: coarse) {
+  .framer-7iWAU .ne-bottom-text { display: none !important; }
+}

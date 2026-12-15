@@ -1,0 +1,4 @@
+# Files Cloudflare should not upload (unused since GIFs became MP4s)
+assets/9nfBhgMbn8O0N5Ebjj6VGHM6g.png
+assets/urls.txt
+*.webm
