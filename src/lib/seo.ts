@@ -7,7 +7,7 @@ import contactFaq from "./contact-faq.json";
 
 export const SITE = "https://notioneducation.com";
 const NAME = "Notion Education";
-const PHONE = "+91-95411-58676";
+const EMAIL = "contact@notioneducation.com";
 const LOGO = `${SITE}/assets/qIJHUphENPttlkqeWgAUwdQLfE.png`;
 
 // Short labels used in breadcrumbs + llms.txt
@@ -73,9 +73,9 @@ export function buildHead(page: { title: string; head: string }, pathname: strin
       url: `${SITE}/`,
       logo: LOGO,
       description: "A selective admissions practice helping students gain acceptance to Ivy League and top universities worldwide.",
-      telephone: PHONE,
+      email: EMAIL,
       address: { "@type": "PostalAddress", addressCountry: "IN" },
-      contactPoint: { "@type": "ContactPoint", telephone: PHONE, contactType: "customer service" },
+      contactPoint: { "@type": "ContactPoint", email: EMAIL, contactType: "customer service" },
       sameAs: ["https://www.linkedin.com/company/notioneducation", "https://www.instagram.com/notioneducation"],
     },
     { "@type": "WebSite", "@id": `${SITE}/#website`, url: `${SITE}/`, name: NAME, publisher: { "@id": `${SITE}/#organization` }, inLanguage: "en" },
